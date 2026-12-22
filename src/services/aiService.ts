@@ -1,6 +1,7 @@
+export type SimulationStatus = "safe" | "attention" | "danger";
 export interface InsightData {
   feasibility: {
-    status: "safe" | "attention" | "danger";
+    status: SimulationStatus;
     content: string;
   };
   diagnosis: {

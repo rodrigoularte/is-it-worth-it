@@ -19,7 +19,7 @@ export function Error({ simulationId, message, onRetry }: Props) {
 
   return (
     <div className="flex h-full flex-col items-center justify-center gap-3 p-6">
-      <p className="text-sm text-red-500">⚠️ {message}</p>
+      <p className="text-center text-sm text-red-500">⚠️ {message}</p>
       <Button
         variant="primary"
         className="px-6"
