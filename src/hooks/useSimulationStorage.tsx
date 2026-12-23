@@ -53,5 +53,22 @@ export const useSimulationStorage = () => {
     return JSON.parse(storage) as SimulationRecord[];
   };
 
-  return { saveFormData, getFormData, updateSimulation, getAllSimulations };
+  const deleteSimulation = (id: string) => {
+    const storage = localStorage.getItem(LOCAL_STORAGE_KEY);
+    const savedData: SimulationRecord[] = storage
+      ? (JSON.parse(storage) as SimulationRecord[])
+      : [];
+
+    const updatedData = savedData.filter((data) => data.id !== id);
+
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(updatedData));
+  };
+
+  return {
+    saveFormData,
+    getFormData,
+    updateSimulation,
+    getAllSimulations,
+    deleteSimulation,
+  };
 };
