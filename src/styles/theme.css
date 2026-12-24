@@ -48,4 +48,5 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --color-skeleton-base: var(--skeleton-base-color);
   --color-skeleton-highlight: var(--skeleton-highlight-color);
+  --breakpoint-xs: 425px;
 }

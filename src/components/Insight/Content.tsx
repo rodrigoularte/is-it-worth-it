@@ -2,33 +2,11 @@ import type { PropsWithChildren } from "react";
 
 import type { InsightData } from "@/services/aiService";
 
+import { Badge, type BadgeType } from "../ui/Badge";
+
 function Paragraph({ children }: PropsWithChildren) {
   return (
     <p className="text-muted-foreground text-sm leading-relaxed">{children}</p>
-  );
-}
-
-function Badge({ type }: { type: "safe" | "attention" | "think" | "danger" }) {
-  const label = {
-    safe: "Ótimo",
-    attention: "Atenção",
-    think: "Use com sabedoria",
-    danger: "Precisa de ajuste",
-  };
-
-  return (
-    <span
-      className={`rounded-full px-3 pt-0.5 text-xs ${
-        type === "safe"
-          ? "bg-green-100 text-green-700 dark:bg-green-800 dark:text-green-100"
-          : type === "attention"
-            ? "bg-amber-100 text-amber-700 dark:bg-amber-300 dark:text-black"
-            : type === "think"
-              ? "bg-blue-100 text-blue-700 dark:bg-blue-800 dark:text-blue-100"
-              : "bg-red-100 text-red-700 dark:bg-red-800 dark:text-red-100"
-      }`}>
-      {label[type]}
-    </span>
   );
 }
 
@@ -37,7 +15,7 @@ function SectionTitle({
   badgeType,
 }: {
   title: string;
-  badgeType?: "safe" | "attention" | "think" | "danger";
+  badgeType?: BadgeType;
 }) {
   return (
     <div className="mt-5 mb-1.5 flex items-center gap-4">
