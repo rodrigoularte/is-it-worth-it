@@ -24,13 +24,13 @@ A financial education web app that helps you decide whether a purchase is a good
 
 - 🚧🏗️ Work in progress
 
-## Project Overview
+## <a id="project-overview"></a>🧩 Project Overview
 
 **Is it worth it?** answers a simple, everyday question: _should I buy this?_ You describe the item you want, your monthly income, fixed expenses, debts, and savings, and the app calculates how the purchase impacts your financial health. It then generates a personalized financial diagnosis powered by Google Gemini, telling you (in plain, friendly Portuguese) whether the purchase is **safe**, needs **attention**, or is **dangerous** for your budget.
 
 The project was built as a portfolio piece to demonstrate full-stack reasoning: deterministic financial calculations on the client, a structured AI prompt pipeline, and a serverless API endpoint.
 
-## Demo
+## <a id="demo"></a>🎬 Demo
 
 Live demo: [https://is-it-worth-it-murex.vercel.app](https://is-it-worth-it-murex.vercel.app)
 
@@ -48,7 +48,7 @@ Screenshots:
 | ----------------------------------------- | --------------------------------------------- | ----------------------------------------------- |
 | ![Home](docs/screenshots/home-mobile.png) | ![Result](docs/screenshots/result-mobile.png) | ![History](docs/screenshots/history-mobile.png) |
 
-## Features
+## <a id="features"></a>✨ Features
 
 - **Guided purchase simulation:** a step-by-step form collects the item, its price, income, work hours, fixed expenses, committed income (loans/installments), and monthly savings.
 - **Deterministic financial math:** computes free income, expense/savings percentages, how many working hours the purchase costs, and its projected investment return over 1 year.
@@ -58,7 +58,7 @@ Screenshots:
 - **Brazilian Portuguese UX:** currency masks (`R$ 1.234,56`), pt-BR number formatting, and AI responses in Brazilian Portuguese.
 - **Responsive design:** built with Tailwind CSS 4 and works on mobile and desktop.
 
-## How It Works
+## <a id="how-it-works"></a>⚙️ How It Works
 
 1. The user fills the multi-step form (`src/data/simulation.ts` defines the steps and fields).
 2. `calculatePurchaseImpact()` (`src/utils/currency.ts`) computes the raw numbers: hourly rate, hours of work needed for the purchase, free income, and key percentages.
@@ -67,7 +67,7 @@ Screenshots:
 5. The structured JSON is parsed into an `InsightData` object and rendered as cards: feasibility badge, financial diagnosis, suggestions, investment projections, and a closing motivation message.
 6. The simulation (with its insight, if generated) is persisted in `localStorage` and listed on the History page.
 
-## Tech Stack
+## <a id="tech-stack"></a>🛠️ Tech Stack
 
 - **Frontend:** React 19, TypeScript, Vite 8, React Router 8
 - **Styling:** Tailwind CSS 4 (`@tailwindcss/vite`), custom theme tokens in `src/styles/theme.css`
@@ -76,7 +76,7 @@ Screenshots:
 - **Tooling:** ESLint 10 + Prettier 3 (with `prettier-plugin-tailwindcss` and import sorting), pnpm
 - **Deployment:** Vercel
 
-## Getting Started
+## <a id="getting-started"></a>🚀 Getting Started
 
 Prerequisites: Node.js 26.x and pnpm.
 
@@ -103,7 +103,7 @@ pnpm preview  # preview the production build locally
 
 > Note: the AI insight feature requires a valid `GEMINI_API_KEY`. Without it, the rest of the app still works, but insight generation returns an error. During `pnpm dev`, Vite serves `/api/*` locally (see `vite.config.ts`), so no Vercel deploy is needed to test the full flow.
 
-## Environment Variables
+## <a id="environment-variables"></a>🔐 Environment Variables
 
 Create a `.env.local` file in the project root:
 
@@ -113,7 +113,7 @@ Create a `.env.local` file in the project root:
 
 When deployed on Vercel, set the same variable in the project's environment settings.
 
-## Project Structure
+## <a id="project-structure"></a>📁 Project Structure
 
 ```
 is-it-worth-it/
@@ -152,7 +152,7 @@ is-it-worth-it/
 └── package.json
 ```
 
-## Future Improvements
+## <a id="future-improvements"></a>🔮 Future Improvements
 
 - **i18n:** extract strings to support English.
 - **Tests:** add unit tests.
